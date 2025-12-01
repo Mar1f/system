@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" class="light-theme">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'css/simplebar.css' %}" rel="stylesheet">
+    <link href="{% static 'css/perfect-scrollbar.css' %}" rel="stylesheet">
+    <link href="{% static 'css/metisMenu.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/dataTables.bootstrap5.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-extended.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/icons.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'css/css2.css' %}" rel="stylesheet">
+    <link href="{% static 'css/pace.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/css2.css' %}" rel="stylesheet">
+    <link href="{% static 'css/dark-theme.css' %}" rel="stylesheet">
+    <link href="{% static 'css/light-theme.css' %}" rel="stylesheet">
+    <link href="{% static 'css/semi-dark.css' %}" rel="stylesheet">
+    <link href="{% static 'css/header-colors.css' %}" rel="stylesheet">
+    <link href="{% static 'common/layui/css/layui.css' %}" rel="stylesheet">
+    <title>首页</title>
+</head>
+<style>
+    .radius-10 {
+        background-color: #fcfcfcf2;
+    }
+</style>
+<body style="background: url('/static/img/mainImg1.jpg');background-size: cover">
+<main class="page-content">
+
+        <div class="row">
+            <div class="col-12 col-lg-12 col-xl-12 d-flex">
+                <div class="card radius-10 w-100">
+                    <div class="card-body">
+                        <div class="layui-form ">
+                            <div class="layui-form-item">
+                                <div class="layui-inline">
+                                <label for="username" class="layui-form-label">编号</label>
+                                    <div class="layui-input-inline">
+                                        <input type="text" name="code" autocomplete="off"
+                                               id="realName" class="layui-input">
+                                    </div>
+                                  <label for="username" class="layui-form-label">设备名称</label>
+                                    <div class="layui-input-inline">
+                                        <input type="text" name="name" autocomplete="off"
+                                               id="realName" class="layui-input">
+                                    </div>
+                                     <button lay-submit="" lay-filter="search" type="button"
+                                            class="btn btn-primary btn-sm">
+                                        <i class="fas fa-search mr-2"></i> 搜索
+                                    </button>
+                                    <button type="button" onclick="location.reload()"
+                                            class="btn btn-secondary btn-sm">
+                                        <i class="icon-refresh mr-2"></i> 刷新
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-lg-12 col-xl-12 d-flex">
+                <div class="card radius-10 w-100">
+                    <div class="card-body">
+                        <table id="user-table"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+</main>
+<script src="/static/js/bootstrap.bundle.min.js"></script><!--plugins-->
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/simplebar.min.js"></script>
+<script src="/static/js/metisMenu.min.js"></script>
+<script src="/static/js/jquery.easypiechart.js"></script>
+<script src="/static/js/jquery.peity.min.js"></script>
+<script src="/static/js/perfect-scrollbar.js"></script>
+<script src="/static/js/pace.min.js"></script>
+
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/index.js"></script>
+<script src="/static/js/dist/echarts.js"></script>
+<script src="/static/js/dist/chian.js"></script>
+<script type="text/javascript" src="/static/common/layui/layui.js"></script>
+<script th:inline="javascript">
+    layui.use(['table', 'layer', 'laydate', 'form'], function () {
+        var table = layui.table,
+            $ = layui.$,
+            layer = layui.layer,
+            laydate = layui.laydate,
+            form = layui.form;
+
+       var tableIns = table.render({
+            elem: '#user-table'
+            , size: 'lg'
+            , skin: 'line'
+            , toolbar: '#toolbar'
+            , url: '/main/material/list/' //数据接口
+            , method: 'get'
+            , page: {layout: ['prev', 'page', 'next']} //开启分页
+            , limit: 100
+            , cols: [
+                [ //表头
+                    {field: 'code', title: '设备编号'}
+                    , {field: 'name', title: '设备名称'}
+                    , {field: 'specification', title: '设备类型'}
+                    , {field: 'place', title: '安装位置'}
+                    , {field: 'state', title: '设备状态'}
+                    , {field: 'time', title: '安装日期'}
+
+                ]
+            ]
+        });
+        //搜索点击事件
+        form.on('submit(search)', function (form) {
+            table.reload('user-table', {
+                where: form.field
+            });
+            return false;
+        });
+    });
+</script>
+</body>
+</html>

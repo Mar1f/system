@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link href="{% static 'common/layui/css/layui.css' %}" rel="stylesheet">
+</head>
+<body>
+<div class="layui-form" style="padding: 40px">
+
+
+     <div class="layui-form-item">
+        <label class="layui-form-label">设备名称:</label>
+        <div class="layui-input-block">
+            <input type="text" name="name" lay-verify="required" autocomplete="off"
+                   class="layui-input">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">设备类型:</label>
+        <div class="layui-input-block">
+            <input type="text" name="specification" lay-verify="required" autocomplete="off"
+                   class="layui-input">
+        </div>
+    </div>
+     <div class="layui-form-item">
+        <label class="layui-form-label">安装位置:</label>
+        <div class="layui-input-block">
+            <input type="text" name="place" lay-verify="required" autocomplete="off"
+                   class="layui-input">
+        </div>
+    </div>
+     <div class="layui-form-item">
+        <label class="layui-form-label">安装日期:</label>
+        <div class="layui-input-block">
+            <input type="text" name="time" id="time" readonly lay-verify="required" autocomplete="off"
+                   class="layui-input">
+        </div>
+    </div>
+      <div class="layui-form-item">
+        <label class="layui-form-label">设备状态:</label>
+        <div class="layui-input-block">
+            <select name="state" lay-verify="required">
+                <option></option>
+                <option>正常</option>
+                <option>故障</option>
+                <option>维修中</option>
+            </select>
+        </div>
+    </div>
+    <div class="layui-form-item" style="position: fixed;bottom: 0px;right: 10px">
+        <div class="layui-input-block">
+            <button class="layui-btn   layui-btn-sm" lay-submit=""
+                    lay-filter="Submit">保存
+            </button>
+            <button type="" class="layui-btn layui-btn-primary   layui-btn-sm close">
+                取消
+            </button>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="/static/common/layui/layui.js"></script>
+<script type="text/javascript">
+    layui.use(['table', 'layer', 'laydate', 'form'], function () {
+        var table = layui.table,
+            $ = layui.$,
+            layer = layui.layer,
+            laydate = layui.laydate,
+            form = layui.form;
+
+        laydate.render({
+            elem: '#time'
+
+             , trigger: 'click'//解决时间选择一闪而过问题
+        });
+        $('.close').on('click', function () {
+            parent.layer.close(parent.layer.getFrameIndex(window.name));
+        })
+
+        form.on('submit(Submit)', function (data) {
+            $.ajax({
+                url: '/main/material/add/',
+                type: 'post',
+                data: data.field,
+                dataType: 'json',
+                async: false,
+                success: function (result) {
+
+                    if (!result.status) {
+                        parent.layer.msg(result.msg, {time: 2000});
+                        return false;
+                    } else {
+                        parent.layer.msg("新增成功!", {time: 1000});
+                        parent.layer.close(parent.layer.getFrameIndex(window.name));
+                        parent.layui.table.reload('user-table', {});
+                    }
+                }
+
+            });
+        });
+    });
+
+</script>
+</body>
+</html>

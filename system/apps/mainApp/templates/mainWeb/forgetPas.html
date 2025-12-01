@@ -1,0 +1,97 @@
+<!doctype html>
+{% load static %}
+<html lang="en" class="light-theme">
+<head><!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/bootstrap-extended.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    <link href="/static/css/icons.css" rel="stylesheet">
+    <link href="/static/css/css2.css" rel="stylesheet">
+    <link href="/static/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/pace.min.css" rel="stylesheet">
+    <title>{{ wbeparameter.name }}</title>
+</head>
+<body>
+<div class="wrapper"><!--start content-->
+    <main class="authentication-content">
+        <div class="container-fluid">
+            <div class="authentication-card">
+                <div class="card shadow rounded-0 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-lg-6 d-flex align-items-center justify-content-center border-end"><img
+                                src="/static/img/login-img.jpg" class="img-fluid" alt=""></div>
+                        <div class="col-lg-6">
+                            <div class="card-body p-4 p-sm-5"><h5 class="card-title">忘记密码?</h5>
+                                <p class="card-text mb-5">请输入用户名和绑定的邮箱,我们会将密码发送到您的邮箱当中</p>
+                                <div class="form-body layui-form">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label for="inputEmailid" class="form-label">用户名</label>
+                                            <input type="text" class="form-control form-control-lg radius-30"
+                                                   id="userName" name="username" lay-verify="required|userName"
+                                                   lay-vertype="tips" autocomplete="off">
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="inputEmailid" class="form-label">邮箱</label>
+                                            <input type="email" class="form-control form-control-lg radius-30"
+                                                   id="toEmail" name="toEmail" lay-verify="required|email"
+                                                   lay-vertype="tips" autocomplete="off">
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="d-grid gap-3">
+                                                <button type="submit" class="btn btn-lg btn-primary radius-30"
+                                                        lay-submit=""
+                                                        lay-filter="demo1">发送
+                                                </button>
+                                                <a href="/main/login"
+                                                   class="btn btn-lg btn-light radius-30">返回登录</a></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/pace.min.js"></script>
+<script type="text/javascript" src="/static/common/layui/layui.js"></script>
+<script>
+    layui.use(['carousel', 'form'], function () {
+        var carousel = layui.carousel
+            , form = layui.form,
+            $ = layui.$;
+
+
+        //监听提交
+        form.on('submit(demo1)', function (data) {
+            $.ajax({
+                url: '/main/forgetPas/handel/',
+                type: 'post',
+                data: data.field,
+                dataType: 'json',
+                async: false,
+                success: function (result) {
+                    if (!result.status) {
+                        layer.msg(result.msg, {time: 2000});
+                        return false;
+                    } else {
+                        layer.msg("密码已发送至邮箱!", {time: 2000});
+                        $('#toEmail').val("")
+                        $('#userName').val("")
+                    }
+                }
+
+            });
+        });
+
+    });
+
+</script>
+</body>
+</html>

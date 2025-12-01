@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" class="light-theme">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/static/css/simplebar.css" rel="stylesheet">
+    <link href="/static/css/perfect-scrollbar.css" rel="stylesheet">
+    <link href="/static/css/metisMenu.min.css" rel="stylesheet">
+    <link href="/static/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/bootstrap-extended.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    <link href="/static/css/icons.css" rel="stylesheet">
+    <link href="/static/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/css2.css" rel="stylesheet">
+    <link href="/static/css/pace.min.css" rel="stylesheet">
+    <link href="/static/css/css2.css" rel="stylesheet">
+    <link href="/static/css/dark-theme.css" rel="stylesheet">
+    <link href="/static/css/light-theme.css" rel="stylesheet">
+    <link href="/static/css/semi-dark.css" rel="stylesheet">
+    <link href="/static/css/header-colors.css" rel="stylesheet">
+    <link href="/static/css/my.css" rel="stylesheet">
+    <title>{{ wbeparameter.name }}</title>
+</head>
+<body>
+<div class="wrapper"><!--start top header-->
+
+    <header class="top-header">
+        <nav class="navbar navbar-expand">
+            <div class="mobile-toggle-icon d-xl-none"><i class="bi bi-list"></i></div>
+
+            <div class="search-toggle-icon d-xl-none ms-auto"><i class="bi bi-search"></i></div>
+            <form class="searchbar d-none d-xl-flex ms-auto">
+
+            </form>
+
+            <div class="top-navbar-right ms-3">
+                <ul class="navbar-nav align-items-center">
+
+                    <li class="nav-item dropdown dropdown-large"><a
+                            class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown">
+                        <div class="user-setting d-flex align-items-center gap-1">
+                            <img src="{{ user.imgurl }}" class="user-img" alt="">
+                            <div class="user-name d-none d-sm-block">{{ user.username }}</div>
+
+                        </div>
+                    </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ user.imgurl }}" alt="" class="rounded-circle" width="60"
+                                         height="60">
+                                    <div class="ms-3"><h6 class="mb-0 dropdown-user-name">{{ user.username }}</h6><small
+                                            class="mb-0 dropdown-user-designation text-secondary">{{ user.realname }}</small>
+                                    </div>
+                                </div>
+                            </a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item changeInfo" href="#">
+                                <div class="d-flex align-items-center">
+                                    <div class="setting-icon"><i class="bi bi-person-fill"></i></div>
+                                    <div class="setting-text ms-3"><span>个人信息</span></div>
+                                </div>
+                            </a></li>
+                            <li><a class="dropdown-item changeImg" href="#">
+                                <div class="d-flex align-items-center">
+                                    <div class="setting-icon"><i class="bi bi-image"></i></div>
+                                    <div class="setting-text ms-3"><span>修改头像</span></div>
+                                </div>
+                            </a></li>
+                            <li><a class="dropdown-item changePwd" href="#">
+                                <div class="d-flex align-items-center">
+                                    <div class="setting-icon"><i class="bi bi-lock"></i></div>
+                                    <div class="setting-text ms-3"><span>密码设置</span></div>
+                                </div>
+                            </a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="/main/login/logout/">
+                                <div class="d-flex align-items-center">
+                                    <div class="setting-icon"><i class="bi bi-caret-right"></i></div>
+                                    <div class="setting-text ms-3"><span>登出</span></div>
+                                </div>
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header><!--end top header--><!--start sidebar -->
+    <aside class="sidebar-wrapper" data-simplebar="true">
+        <div class="sidebar-header">
+            <div><h4 class="logo-text" style="font-size: 18px">{{ wbeparameter.name }}</h4></div>
+        </div><!--navigation-->
+        <ul class="metismenu" id="menu">
+            {% for menu in menuInfo %}
+                {% if menu.F_ParentId == '0' %}
+                    <li><a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="bi bi- {{ menu.F_Icon }}"></i></div>
+                        <div class="menu-title">{{ menu.F_FullName }}</div>
+                    </a>
+                        <ul>
+                            {% for sonMenu in menuInfo %}
+                                {% if sonMenu.F_ParentId == menu.F_ModuleId %}
+                                    <li><a class="J_menuItem" href="{{ sonMenu.F_UrlAddress }}"><i
+                                            class="bi bi-arrow-right-short "></i>{{ sonMenu.F_FullName }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </aside>
+    <div class="my-body">
+        <div class="content-wrapper J_mainContent">
+            <iframe src="/main/main" class="my-iframe J_iframe" frameborder="0" data-id="index_v1.html"
+                    name="iframe0" id="baseIframe"></iframe>
+        </div>
+    </div>
+</div>
+<script src="/static/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/contabs.min.js"></script>
+<script src="/static/js/simplebar.min.js"></script>
+<script src="/static/js/metisMenu.min.js"></script>
+<script src="/static/js/jquery.easypiechart.js"></script>
+<script src="/static/js/jquery.peity.min.js"></script>
+<script src="/static/js/perfect-scrollbar.js"></script>
+<script src="/static/js/pace.min.js"></script>
+<script src="/static/js/apexcharts.min.js"></script>
+<script src="/static/js/jquery.dataTables.min.js"></script>
+<script src="/static/js/dataTables.bootstrap5.min.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/index.js"></script>
+<script type="text/javascript" src="/static/common/layui/layui.js"></script>
+<script type="text/javascript">
+    layui.use(['table', 'layer', 'laydate', 'form'], function () {
+        var table = layui.table,
+            $ = layui.$,
+            layer = layui.layer,
+            form = layui.form;
+        //修改密码
+        $('.changePwd').on('click', function () {
+            layer.open({
+                type: 2,
+                shadeClose: false, //点击遮罩关闭层
+                title: "修改密码",
+                shade: [0.8, '#393D49'],
+                area: ['400px', '350px'],
+                content: "/main/changePwd/"
+            });
+        });
+        //个人信息
+        $('.changeInfo').on('click', function () {
+            layer.open({
+                type: 2,
+                shadeClose: false, //点击遮罩关闭层
+                title: "个人资料",
+                shade: [0.8, '#393D49'],
+                area: ['560px', '560px'],
+                content: "/main/userInfo/"
+            });
+        });
+        //修改头像
+        $('.changeImg').on('click', function () {
+            layer.open({
+                type: 2,
+                shadeClose: false, //点击遮罩关闭层
+                title: "修改头像",
+                shade: [0.8, '#393D49'],
+                area: ['400px', '350px'],
+                content: "/main/changeImg/"
+            });
+        });
+    });
+</script>
+</body>
+</html>

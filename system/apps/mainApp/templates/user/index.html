@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" class="light-theme">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-extended.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/icons.css' %}" rel="stylesheet">
+    <link href="{% static 'common/layui/css/layui.css' %}" rel="stylesheet">
+</head>
+<style>
+    .layui-table-tool-self {
+        display: none;
+    }
+</style>
+<body>
+<main class="page-content">
+    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+        <div class="breadcrumb-title pe-3">系统设置</div>
+        <div class="ps-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0 p-0">
+                    <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a></li>
+                    <li class="breadcrumb-item active" aria-current="page">用户管理</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="layui-form ">
+                <div class="layui-form-item">
+                    <div class="layui-inline">
+                        <label for="username" class="layui-form-label">用户名</label>
+                        <div class="layui-input-inline">
+                            <input type="text" name="userName" autocomplete="off"
+                                   id="username" class="layui-input">
+                        </div>
+                        <label for="iphone" class="layui-form-label">手机</label>
+                        <div class="layui-input-inline">
+                            <input type="text" name="iphone" autocomplete="off"
+                                   id="iphone" class="layui-input">
+                        </div>
+                        <label for="status" class="layui-form-label">角色</label>
+                        <div class="layui-input-inline">
+                            <select name="roleid" id="roleid">
+                                <option value="">请选择</option>
+                                {% for role in roleList %}
+                                    <option value="{{ role.id }}">{{ role.role }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="layui-inline">
+                        <label for="status" class="layui-form-label">状态</label>
+                        <div class="layui-input-inline">
+                            <select name="status" id="status">
+                                <option value="">请选择</option>
+                                <option value="1">正常</option>
+                                <option value="0">锁定</option>
+
+                            </select>
+                        </div>
+                        <button lay-submit="" lay-filter="search" type="button"
+                                class="btn btn-primary btn-sm">
+                            <i class="fas fa-search mr-2"></i> 搜索
+                        </button>
+                        <button type="button" onclick="location.reload()"
+                                class="btn btn-secondary btn-sm">
+                            <i class="icon-refresh mr-2"></i> 刷新
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="user-table"></table>
+            </div>
+        </div>
+    </div>
+</main>
+<script type="text/html" id="operate">
+    {% verbatim %}
+    {{#  if(d.roleid!='1'){ }}
+    <button type="button" class="btn btn-warning btn-sm" lay-event="edit">
+        编辑
+    </button>
+    <button type="button" class="btn  btn-danger btn-sm" lay-event="del">
+        删除
+    </button>
+    {{#  } else { }}
+    <button type="button" class="btn btn-secondary-outline btn-sm">不可操作</button>
+    {{#  } }}
+    {% endverbatim %}
+</script>
+<script type="text/html" id="stateTpl">
+    {% verbatim %}
+    {{#  if(d.status==0){ }}
+    <span class="badge bg-danger">禁用</span>
+    {{#  } else if(d.status==1) { }}
+    <span class="badge bg-success">启用</span>
+    {{#  } }}
+    {% endverbatim %}
+</script>
+<script type="text/html" id="toolbar">
+    <button type="button" class="btn btn-outline-success btn-sm" lay-event="add">
+        新增
+    </button>
+
+</script>
+<script type="text/javascript" src="/static/common/layui/layui.js"></script>
+<script type="text/javascript">
+    layui.use(['table', 'layer', 'laydate', 'form'], function () {
+        var table = layui.table,
+            $ = layui.$,
+            layer = layui.layer,
+            form = layui.form;
+        var tableIns = table.render({
+            elem: '#user-table'
+            , size: 'lg'
+            , skin: 'line'
+            , toolbar: '#toolbar'
+            , url: '/main/user/list/' //数据接口
+            , method: 'get'
+            , page: {layout: ['prev', 'page', 'next']} //开启分页
+            , limit: 10
+            , cols: [
+                [ //表头
+                    {field: 'username', title: '用户名'}
+                    , {field: 'realname', title: '姓名'}
+                    , {field: 'sex', title: '性别'}
+                    , {field: 'iphone', title: '手机号'}
+                    , {field: 'email', title: 'E-mail'}
+                    , {field: 'address', title: '住址'}
+                    , {field: 'status', title: '状态', templet: "#stateTpl"}
+                    , {title: '操作', toolbar: '#operate', 'fixed': 'right', width: 160}
+                ]
+            ]
+        });
+        //搜索点击事件
+        form.on('submit(search)', function (form) {
+            table.reload('user-table', {
+                where: form.field
+            });
+            return false;
+        });
+        // 工具条点击事件
+        table.on('toolbar', function (obj) {
+            var data = obj.data;
+            var event = obj.event;
+            var datas = table.checkStatus("user-table").data;
+            if (event === 'add') {
+                layer.open({
+                    content: "/main/user/addPage/",
+                    title: "添加用户",
+                    shade: [0.8, '#393D49'],
+                    area: ['40%', '80%'],
+                    type: 2,
+                    maxmin: true,
+                    shadeClose: true
+                });
+            } else if (event === 'delAll') {
+                if (datas.length == 0) {
+                    layer.alert("请选择数据后再进行操作！");
+                } else {
+                    var ids = new Array();
+                    for (d in datas) {
+                        ids.push(datas[d].id);
+                    }
+                    layer.confirm("确定删除吗?", {icon: 3, title: '提示'},
+                        function (index) {// 确定回调
+                            $.ajax({
+                                url: "/user/user.do",
+                                type: "post",
+                                data: {_method: "DELETE", "ids": ids.toString()},
+                                dataType: "json",
+                                success: function (result) {
+                                    if (!result.status) {
+                                        layer.msg(result.msg, {time: 2000});
+                                        return false;
+                                    }
+                                    layer.msg("删除成功", {icon: 6});
+                                    layui.table.reload('user-table');
+                                }
+                            });
+                            layer.close(index);
+                        }, function (index) {//取消回调
+                            layer.close(index);
+                        }
+                    );
+                }
+            }
+        });
+
+        //监听工具条
+        table.on('tool', function (obj) {
+            var data = obj.data;
+            console.log(data);
+            if (obj.event === 'del') {
+                //删除
+                delUser(data.id);
+            } else if (obj.event === "edit") {
+                //修改用户
+                layer.open({
+                    type: 2,
+                    shadeClose: false, //点击遮罩关闭层
+                    shade: [0.8, '#393D49'],
+                    title: "编辑用户",
+                    area: ['40%', '80%'],
+                    content: "/main/user/editPage/?id=" + data.id
+                });
+            }
+        });
+
+
+        //删除用户函数
+        function delUser(id) {
+            layer.confirm('是否删除?', function (index) {
+                $.ajax({
+                    url: "/main/user/del/",
+                    type: "post",
+                    data: {"id": id},
+                    dataType: "json",
+                    success: function (result) {
+                        if (!result.status) {
+                            layer.msg(result.msg, {time: 2000});
+                            return false;
+                        }
+                        layer.msg("删除成功!", {time: 1000});
+                        layui.table.reload('user-table');
+                    }
+                });
+                layer.close(index);
+            })
+        }
+    });
+</script>
+</body>
+</html>
